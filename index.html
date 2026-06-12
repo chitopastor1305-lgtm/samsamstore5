@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON PC STORE PRO</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a0a0a;
+color:white;
+display:flex;
+}
+
+.sidebar{
+width:260px;
+background:#111;
+height:100vh;
+padding:15px;
+position:fixed;
+overflow:auto;
+border-right:2px solid #00ffcc;
+}
+
+.sidebar h2{
+color:#00ffcc;
+}
+
+.sidebar button{
+width:100%;
+margin:5px 0;
+padding:8px;
+background:#00ffcc;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.main{
+margin-left:270px;
+padding:15px;
+width:100%;
+}
+
+.section{
+margin-bottom:40px;
+}
+
+.section h2{
+color:#00ffcc;
+border-left:4px solid #00ffcc;
+padding-left:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:10px;
+}
+
+.card{
+background:#161616;
+padding:10px;
+border-radius:10px;
+transition:0.3s;
+border:1px solid #222;
+}
+
+.card:hover{
+transform:scale(1.03);
+border:1px solid #00ffcc;
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.price{
+color:#00ffcc;
+font-weight:bold;
+}
+
+.small{
+font-size:12px;
+color:#aaa;
+}
+
+button{
+background:#00ffcc;
+border:none;
+padding:5px;
+cursor:pointer;
+width:100%;
+margin-top:5px;
+font-weight:bold;
+}
+
+.cart{
+position:fixed;
+right:10px;
+bottom:10px;
+background:#111;
+padding:10px;
+width:250px;
+border:1px solid #00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>NEON PC</h2>
+
+<button onclick="show('pc')">💻 PCs</button>
+<button onclick="show('gpu')">🎮 GPUs</button>
+<button onclick="show('monitor')">🖥️ Monitores</button>
+<button onclick="show('perif')">⌨️ Periféricos</button>
+<button onclick="show('comp')">⚙️ Componentes</button>
+
+<hr>
+
+<input id="search" placeholder="Buscar..." onkeyup="renderAll()">
+
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main"></div>
+
+<!-- CART -->
+<div class="cart">
+<h4>🛒 Carrito</h4>
+<div id="cart"></div>
+</div>
+
+<script>
+
+let cart=[];
+
+const products=[
+{name:"PC Ryzen 7 7800X3D",price:6500,type:"pc",img:"https://i.imgur.com/3ZQ3ZQm.jpg"},
+{name:"PC RTX 4070 Build",price:5200,type:"pc",img:"https://i.imgur.com/fpQ9JbX.jpg"},
+{name:"RTX 4090",price:9000,type:"gpu",img:"https://i.imgur.com/2lXG1qG.jpg"},
+{name:"RTX 4070",price:3500,type:"gpu",img:"https://i.imgur.com/6QbXxYy.jpg"},
+{name:"Monitor 165Hz 27''",price:900,type:"monitor",img:"https://i.imgur.com/9K5gQ2P.jpg"},
+{name:"Monitor 240Hz Gaming",price:1400,type:"monitor",img:"https://i.imgur.com/8fJ3pXv.jpg"},
+{name:"Teclado Mecánico RGB",price:220,type:"perif",img:"https://i.imgur.com/3vJqQ2B.jpg"},
+{name:"Mouse Logitech G Pro",price:180,type:"perif",img:"https://i.imgur.com/7QxZp4H.jpg"},
+{name:"Headset HyperX",price:250,type:"perif",img:"https://i.imgur.com/2QkXv9C.jpg"},
+{name:"RAM DDR5 32GB",price:600,type:"comp",img:"https://i.imgur.com/5ZkXq3L.jpg"},
+{name:"SSD NVMe 1TB",price:350,type:"comp",img:"https://i.imgur.com/1QxZy9P.jpg"}
+];
+
+let current="pc";
+
+function show(type){
+current=type;
+renderAll();
+}
+
+function add(i){
+cart.push(products[i]);
+renderCart();
+}
+
+function renderCart(){
+let c=document.getElementById("cart");
+c.innerHTML="";
+cart.forEach(x=>{
+c.innerHTML+=`<div>• ${x.name}</div>`;
+});
+}
+
+function renderAll(){
+let main=document.getElementById("main");
+main.innerHTML="";
+
+let s=document.getElementById("search").value.toLowerCase();
+
+let grouped = products.filter(p=>p.type==current && p.name.toLowerCase().includes(s));
+
+main.innerHTML+=`
+<div class="section">
+<h2>${current.toUpperCase()}</h2>
+<div class="grid">
+${grouped.map((p,i)=>`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<div class="price">S/ ${p.price}</div>
+<div class="small">${p.type}</div>
+<button onclick="add(${products.indexOf(p)})">Agregar</button>
+</div>
+`).join("")}
+</div>
+</div>
+`;
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>
